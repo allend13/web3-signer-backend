@@ -1,0 +1,41 @@
+### Web3 Nonce Service API Tests
+
+### 1. Get nonce for wallet
+GET http://localhost:3000/api/nonce?wallet=0x742d35Cc6634C0532925a3b8D4C9db96C4b4d8b6
+
+### 2. Get nonce for another wallet
+GET http://localhost:3000/api/nonce?wallet=0x8ba1f109551bD432803012645Hac136c
+
+### 3. Error - missing wallet parameter
+GET http://localhost:3000/api/nonce
+
+### 4. Error - invalid address format
+GET http://localhost:3000/api/nonce?wallet=invalid-address
+
+### 5. Verify signature (replace with real data)
+POST http://localhost:3000/api/verify-signature
+Content-Type: application/json
+
+{
+  "message": "Login nonce: 12f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c",
+  "signature": "0xabc123def456789...",
+  "address": "0x742d35cc6634c0532925a3b8d4c9db96c4b4d8b6"
+}
+
+### 6. Error - missing parameters
+POST http://localhost:3000/api/verify-signature
+Content-Type: application/json
+
+{
+  "message": "Login nonce: 12f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c"
+}
+
+### 7. Error - invalid message format
+POST http://localhost:3000/api/verify-signature
+Content-Type: application/json
+
+{
+  "message": "Invalid message format",
+  "signature": "0xabc123def456789...",
+  "address": "0x742d35cc6634c0532925a3b8d4c9db96c4b4d8b6"
+}

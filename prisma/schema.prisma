@@ -1,0 +1,19 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model WalletNonce {
+  id             Int      @id @default(autoincrement())
+  walletAddress  String   @unique
+  nonce          String   @db.VarChar(128)
+  updatedAt      DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+}
