@@ -33,11 +33,6 @@ export class VerifyService {
       sanitisedRecoveredAddress,
     );
     const nonceValidator = (nonce: string) => {
-      console.log('Debug NONCE', {
-        currentNonce,
-        nonce,
-        recoveredAddress,
-      });
       return nonce === currentNonce;
     };
 

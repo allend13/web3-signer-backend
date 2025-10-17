@@ -54,6 +54,13 @@ export async function verifyAdvancedSignature({
     return { isValid: false, error: 'Invalid JSON format for message' };
   }
 
+  if (payload.chainId !== expectedChainId) {
+    return {
+      isValid: false,
+      error: `Invalid chainId. ${expectedChainId} expected.`,
+    };
+  }
+
   const validationResult = match(payload)
     .with(
       {
