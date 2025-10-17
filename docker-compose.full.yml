@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: web3-postgres-full
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: web3_db_dev
+      POSTGRES_USER: dev_user
+      POSTGRES_PASSWORD: dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - web3-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dev_user -d web3_db_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: web3-nestjs-app
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://dev_user:dev_password@postgres:5432/web3_db_dev?schema=public
+      - EXPECTED_DOMAIN=localhost:3000
+      - EXPECTED_CHAIN_ID=11155111
+      - EXPECTED_URI=https://localhost:3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - web3-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3001/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  web3-network:
+    driver: bridge

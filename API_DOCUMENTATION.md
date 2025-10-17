@@ -2,29 +2,6 @@
 
 Authentication service through message signing by user (wallet) for Web3 applications.
 
-## 🚀 Quick Start
-
-1. **Install dependencies:**
-   ```bash
-   pnpm install
-   ```
-
-2. **Start PostgreSQL:**
-   ```bash
-   docker-compose up -d
-   ```
-
-3. **Run Prisma migrations:**
-   ```bash
-   npx prisma migrate dev --name init
-   npx prisma generate
-   ```
-
-4. **Start the application:**
-   ```bash
-   pnpm run start:dev
-   ```
-
 ## 📡 API Endpoints
 
 ### 1. GET /api/nonce
